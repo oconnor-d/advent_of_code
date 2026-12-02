@@ -9,7 +9,8 @@ SCRIPT_PATH="${0:A:h}"
 
 YEAR_NUMBER="$1"
 DAY_NUMBER="$2"
-NEW_FOLDER="$SCRIPT_PATH/$YEAR_NUMBER/$DAY_NUMBER"
+YEAR_FOLDER="$SCRIPT_PATH/$YEAR_NUMBER"
+NEW_FOLDER="$YEAR_FOLDER/$DAY_NUMBER"
 
 if [ -d "$NEW_FOLDER" ]; then
   echo "$NEW_FOLDER already exists, exiting..."
@@ -23,6 +24,10 @@ echo "  - input_test.txt"
 read -q "CREATE?Enter 'y' to proceed: "
 
 if [ "$CREATE" = "y" ]; then
+    if [ ! -d "$YEAR_FOLDER" ]; then
+        mkdir  "$YEAR_FOLDER"
+    fi
+
     mkdir "$NEW_FOLDER"
     cp "$SCRIPT_PATH/_starter_prog.c" "$NEW_FOLDER/prog.c"
     touch "$NEW_FOLDER/input.txt"
