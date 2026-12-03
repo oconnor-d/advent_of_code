@@ -22,7 +22,7 @@ MUST be even, otherwise this will not work reliably.
 
 Args:
     number (long): the number to get the left half of.
-    digits (int): the number of digits of the number
+    digits (int): the number of digits of the number.
 */
 long rightHalf(long number, int digits) {
     // Manually compute power since `pow` doesn't return an int.
@@ -38,7 +38,7 @@ MUST be even, otherwise this will not work reliably.
 
 Args:
     number (long): the number to get the left half of.
-    digits (int): the number of digits of the number
+    digits (int): the number of digits of the number.
 */
 long leftHalf(long number, int digits) {
     // Manually compute power since `pow` doesn't return an int.
@@ -46,4 +46,16 @@ long leftHalf(long number, int digits) {
     for (int idx = 1; idx < digits / 2; idx += 1) power *= 10;
 
     return number / power;
+}
+
+
+/*
+The other modulo that always returns positive remainders, as opposed to the C %.
+
+Args:
+    n (int): the dividend.
+    m (int): the divisor.
+*/
+int mod(int n, int m) {
+    return ((n % m) + m) % m;
 }
